@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="790" viewBox="0 0 1180 790">
+  <style>
+    text { font-family: Arial, sans-serif; fill: #172033; }
+    .title { font-size: 24px; font-weight: bold; }
+    .class-title { font-size: 16px; font-weight: bold; }
+    .body { font-size: 13px; }
+    .box { fill: #ffffff; stroke: #334155; stroke-width: 2; rx: 8; }
+    .ui { fill: #eff6ff; }
+    .model { fill: #f0fdf4; }
+    .line { stroke: #475569; stroke-width: 2; fill: none; }
+    .dash { stroke-dasharray: 7 5; }
+  </style>
+  <text x="590" y="34" text-anchor="middle" class="title">Clínica Veterinaria San Roque — Diagrama de clases</text>
+
+  <!-- Relationships -->
+  <path class="line" d="M225 160 L315 160"/>
+  <path class="line" d="M470 160 L550 160"/>
+  <path class="line" d="M470 160 L515 325 L550 325"/>
+  <path class="line" d="M470 160 L510 485 L550 485"/>
+  <path class="line" d="M700 185 L700 295"/>
+  <path class="line" d="M700 185 L700 455"/>
+  <path class="line" d="M745 325 L855 245"/>
+  <path class="line" d="M745 325 L855 390"/>
+  <path class="line" d="M745 325 L855 535"/>
+  <path class="line" d="M225 490 L315 490"/>
+  <path class="line dash" d="M150 390 L150 220"/>
+  <path class="line dash" d="M150 390 L150 430"/>
+  <path class="line dash" d="M150 390 L150 580"/>
+
+  <!-- Interface and application entry -->
+  <rect x="35" y="75" width="190" height="145" class="box ui"/>
+  <text x="130" y="103" text-anchor="middle" class="class-title">interfaz.Main</text>
+  <line x1="35" y1="114" x2="225" y2="114" class="line"/>
+  <text x="48" y="139" class="body">+ main(args)</text>
+  <text x="48" y="161" class="body">Inicia la aplicación</text>
+
+  <rect x="35" y="265" width="190" height="125" class="box ui"/>
+  <text x="130" y="293" text-anchor="middle" class="class-title">InterfazClinica</text>
+  <line x1="35" y1="304" x2="225" y2="304" class="line"/>
+  <text x="48" y="329" class="body">Ventana Swing con pestañas</text>
+  <text x="48" y="351" class="body">Registro, turnos, atención</text>
+  <text x="48" y="373" class="body">y resumen diario</text>
+
+  <rect x="35" y="430" width="190" height="120" class="box model"/>
+  <text x="130" y="458" text-anchor="middle" class="class-title">Clinica</text>
+  <line x1="35" y1="469" x2="225" y2="469" class="line"/>
+  <text x="48" y="494" class="body">GestionPacientes</text>
+  <text x="48" y="516" class="body">Agenda y Usuario</text>
+
+  <!-- Core model -->
+  <rect x="315" y="85" width="155" height="150" class="box model"/>
+  <text x="392" y="113" text-anchor="middle" class="class-title">GestionPacientes</text>
+  <line x1="315" y1="124" x2="470" y2="124" class="line"/>
+  <text x="328" y="151" class="body">ArrayList&lt;Animal&gt;</text>
+  <text x="328" y="174" class="body">ArrayList&lt;Dueño&gt;</text>
+  <text x="328" y="197" class="body">Alta y búsquedas</text>
+  <text x="328" y="220" class="body">Usa NumeroFicha</text>
+
+  <rect x="550" y="90" width="195" height="125" class="box model"/>
+  <text x="647" y="118" text-anchor="middle" class="class-title">Animal (abstracta)</text>
+  <line x1="550" y1="129" x2="745" y2="129" class="line"/>
+  <text x="563" y="155" class="body">Ficha, nombre, edad, peso</text>
+  <text x="563" y="178" class="body">calcularConsulta()</text>
+  <text x="563" y="201" class="body">Descuento desde 10 años</text>
+
+  <rect x="550" y="285" width="195" height="100" class="box model"/>
+  <text x="647" y="313" text-anchor="middle" class="class-title">Agenda</text>
+  <line x1="550" y1="324" x2="745" y2="324" class="line"/>
+  <text x="563" y="350" class="body">8 turnos fijos</text>
+  <text x="563" y="373" class="body">Atenciones y totales</text>
+
+  <rect x="550" y="445" width="195" height="100" class="box model"/>
+  <text x="647" y="473" text-anchor="middle" class="class-title">Atencion</text>
+  <line x1="550" y1="484" x2="745" y2="484" class="line"/>
+  <text x="563" y="510" class="body">Consulta y vacunas</text>
+  <text x="563" y="533" class="body">Calcula el total cobrado</text>
+
+  <rect x="550" y="600" width="195" height="90" class="box model"/>
+  <text x="647" y="628" text-anchor="middle" class="class-title">Dueño</text>
+  <line x1="550" y1="639" x2="745" y2="639" class="line"/>
+  <text x="563" y="666" class="body">Nombre y teléfono</text>
+
+  <!-- Animal subtypes and helpers -->
+  <rect x="855" y="195" width="175" height="100" class="box model"/>
+  <text x="942" y="223" text-anchor="middle" class="class-title">Perro</text>
+  <line x1="855" y1="234" x2="1030" y2="234" class="line"/>
+  <text x="868" y="262" class="body">Consulta $25</text>
+  <text x="868" y="283" class="body">+ $5 si pesa &gt; 25 kg</text>
+
+  <rect x="855" y="340" width="175" height="85" class="box model"/>
+  <text x="942" y="368" text-anchor="middle" class="class-title">Gato</text>
+  <line x1="855" y1="379" x2="1030" y2="379" class="line"/>
+  <text x="868" y="407" class="body">Consulta $20</text>
+
+  <rect x="855" y="485" width="175" height="85" class="box model"/>
+  <text x="942" y="513" text-anchor="middle" class="class-title">Conejo</text>
+  <line x1="855" y1="524" x2="1030" y2="524" class="line"/>
+  <text x="868" y="552" class="body">Consulta $18</text>
+
+  <rect x="315" y="430" width="155" height="105" class="box model"/>
+  <text x="392" y="458" text-anchor="middle" class="class-title">NumeroFicha</text>
+  <line x1="315" y1="469" x2="470" y2="469" class="line"/>
+  <text x="328" y="496" class="body">Genera fichas</text>
+  <text x="328" y="519" class="body">secuenciales</text>
+
+  <rect x="855" y="625" width="175" height="85" class="box model"/>
+  <text x="942" y="653" text-anchor="middle" class="class-title">Vacuna</text>
+  <line x1="855" y1="664" x2="1030" y2="664" class="line"/>
+  <text x="868" y="692" class="body">$12 cada una (máx. 3)</text>
+
+  <rect x="315" y="590" width="155" height="85" class="box model"/>
+  <text x="392" y="618" text-anchor="middle" class="class-title">Usuario</text>
+  <line x1="315" y1="629" x2="470" y2="629" class="line"/>
+  <text x="328" y="657" class="body">Nombre y cargo</text>
+</svg>
